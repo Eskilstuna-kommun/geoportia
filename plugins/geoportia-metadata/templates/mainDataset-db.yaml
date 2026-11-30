@@ -480,13 +480,6 @@ spec:
                 quality:
                   type: string
                   title: Kvalitet
-                  enum:
-                    - 'Välj...'
-                    - 'Hög'
-                    - 'Medel'
-                    - 'Låg'
-                    - 'Ej bedömd'
-                    - 'Annat'
                   default: 'Välj...'
                 qualityText:
                   type: string
@@ -557,10 +550,35 @@ spec:
                       description: 'Annat'
               sourceText:
                 'ui:widget': hidden
-              qualityText:
-                'ui:widget': 'textarea'
+              quality:
+                'ui:widget': DropdownTextBoxWidget
                 'ui:options':
+                  valueFieldName: quality
+                  textFieldName: qualityText
+                  selectLabel: Kvalitet
+                  textLabel: Kvalitet (fritext)
                   rows: 2
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Hög'
+                      name: 'Hög'
+                      description: 'Hög'
+                    - id: 'Medel'
+                      name: 'Medel'
+                      description: 'Medel'
+                    - id: 'Låg'
+                      name: 'Låg'
+                      description: 'Låg'
+                    - id: 'Ej bedömd'
+                      name: 'Ej bedömd'
+                      description: 'Ej bedömd'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
+              qualityText:
+                'ui:widget': 'hidden'
               processingStepsText:
                 'ui:widget': 'textarea'
                 'ui:options':
