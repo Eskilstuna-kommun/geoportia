@@ -484,19 +484,16 @@ spec:
                       type: string
                       title: Källa (fritext)
                 quality:
-                  type: string
+                  type: object
                   title: Kvalitet
-                  enum:
-                    - 'Välj...'
-                    - 'Hög'
-                    - 'Medel'
-                    - 'Låg'
-                    - 'Ej bedömd'
-                    - 'Annat'
-                  default: 'Välj...'
-                qualityText:
-                  type: string
-                  title: Kvalitet (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Kvalitet
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Kvalitet (fritext)
                 dataCollectionMethod:
                   type: string
                   title: Datainsamlingsmetod
@@ -543,6 +540,31 @@ spec:
                     - id: 'Välj...'
                       name: 'Välj...'
                       description: ''
+                    - id: 'Egen datafångst'
+                      name: 'Egen datafångst'
+                      description: 'Egen datafångst'
+                    - id: 'Lantmäteriet'
+                      name: 'Lantmäteriet'
+                      description: 'Lantmäteriet'
+                    - id: 'Trafikverket'
+                      name: 'Trafikverket'
+                      description: 'Trafikverket'
+                    - id: 'SCB'
+                      name: 'SCB'
+                      description: 'SCB'
+                    - id: 'Annan myndighet'
+                      name: 'Annan myndighet'
+                      description: 'Annan myndighet'
+                    - id: 'Privat aktör'
+                      name: 'Privat aktör'
+                      description: 'Privat aktör'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
+              sourceText:
+                'ui:widget': hidden
+              quality:
+                'ui:widget': DropdownTextBoxWidget
                     - id: 'Inte känt - När information saknas'
                       name: 'Inte känt - När information saknas'
                       description: 'Inte känt - När information saknas'
@@ -555,10 +577,31 @@ spec:
                     - id: 'Originaldata'
                       name: 'Originaldata'
                       description: 'Originaldata'
-              qualityText:
-                'ui:widget': 'textarea'
+              quality:
+                'ui:field': SearchAndFillField
                 'ui:options':
+                  selectLabel: Kvalitet
+                  textLabel: Kvalitet (fritext)
                   rows: 2
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Hög'
+                      name: 'Hög'
+                      description: 'Hög'
+                    - id: 'Medel'
+                      name: 'Medel'
+                      description: 'Medel'
+                    - id: 'Låg'
+                      name: 'Låg'
+                      description: 'Låg'
+                    - id: 'Ej bedömd'
+                      name: 'Ej bedömd'
+                      description: 'Ej bedömd'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
               processingStepsText:
                 'ui:widget': 'textarea'
                 'ui:options':
