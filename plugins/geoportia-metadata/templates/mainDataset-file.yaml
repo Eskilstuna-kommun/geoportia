@@ -392,16 +392,6 @@ spec:
                 processingSteps:
                   type: string
                   title: Bearbetningssteg
-                  enum:
-                    - 'Välj...'
-                    - 'Ingen bearbetning'
-                    - 'Filtrering / urval'
-                    - 'Sammanslagning / aggregering'
-                    - 'Topologisk rensning'
-                    - 'Generalisering'
-                    - 'Konvertering mellan format'
-                    - 'Beräkning av nya attribut'
-                    - 'Annat'
                   default: 'Välj...'
                 processingStepsText:
                   type: string
@@ -471,10 +461,44 @@ spec:
                       description: 'Annat'
               qualityText:
                 'ui:widget': 'hidden'
-              processingStepsText:
-                'ui:widget': 'textarea'
+              processingSteps:
+                'ui:widget': DropdownTextBoxWidget
                 'ui:options':
+                  valueFieldName: processingSteps
+                  textFieldName: processingStepsText
+                  selectLabel: Bearbetningssteg
+                  textLabel: Bearbetningssteg (fritext)
                   rows: 4
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Ingen bearbetning'
+                      name: 'Ingen bearbetning'
+                      description: 'Ingen bearbetning'
+                    - id: 'Filtrering / urval'
+                      name: 'Filtrering / urval'
+                      description: 'Filtrering / urval'
+                    - id: 'Sammanslagning / aggregering'
+                      name: 'Sammanslagning / aggregering'
+                      description: 'Sammanslagning / aggregering'
+                    - id: 'Topologisk rensning'
+                      name: 'Topologisk rensning'
+                      description: 'Topologisk rensning'
+                    - id: 'Generalisering'
+                      name: 'Generalisering'
+                      description: 'Generalisering'
+                    - id: 'Konvertering mellan format'
+                      name: 'Konvertering mellan format'
+                      description: 'Konvertering mellan format'
+                    - id: 'Beräkning av nya attribut'
+                      name: 'Beräkning av nya attribut'
+                      description: 'Beräkning av nya attribut'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
+              processingStepsText:
+                'ui:widget': 'hidden'
 
     # ============================================================
     # 5. Säkerhet och åtkomst
