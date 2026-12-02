@@ -187,8 +187,9 @@ spec:
                                 - 'Annat'
                               default: 'Välj...'
                             resolution:
-                              type: string
+                              type: number
                               title: Upplösning
+                              multipleOf: 0.01
                             bands:
                               type: string
                               title: Band
