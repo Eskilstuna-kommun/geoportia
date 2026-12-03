@@ -234,6 +234,10 @@ spec:
                               type: string
                               title: Null-värde
                               description: Den siffra som motsvarar null.
+                            isCatalogue:
+                              type: boolean
+                              title: Källan är en katalog
+                              default: false
                             temporalResolution:
                               type: string
                               title: Temporal upplösning
