@@ -308,6 +308,7 @@ export const TableArrayFieldTemplate: React.FC<ArrayFieldTemplateProps> = (props
   // Refs
   const pendingNewItem = useRef<any>(null);
   const prevItemsLength = useRef(items.length);
+  const pendingAddTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Derived Values
   const columns = useMemo(() => getColumnsFromSchema(schema), [schema]);
@@ -338,11 +339,24 @@ export const TableArrayFieldTemplate: React.FC<ArrayFieldTemplateProps> = (props
   useEffect(() => {
     if (pendingNewItem.current !== null && items.length > prevItemsLength.current) {
       const lastItem = items[items.length - 1];
-      lastItem?.children?.props?.onChange?.(pendingNewItem.current);
+      const newItem = pendingNewItem.current;
       pendingNewItem.current = null;
+      pendingAddTimeout.current = setTimeout(() => {
+        pendingAddTimeout.current = null;
+        lastItem?.children?.props?.onChange?.(newItem);
+      }, 0);
     }
     prevItemsLength.current = items.length;
   }, [items]);
+
+  useEffect(
+    () => () => {
+      if (pendingAddTimeout.current !== null) {
+        clearTimeout(pendingAddTimeout.current);
+      }
+    },
+    [],
+  );
 
   // Handlers
   const handleMenuOpen = useCallback(
