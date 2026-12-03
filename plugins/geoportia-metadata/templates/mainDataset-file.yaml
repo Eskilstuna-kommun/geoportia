@@ -241,7 +241,32 @@ spec:
                             temporalResolution:
                               type: string
                               title: Temporal upplösning
-
+                              enum:
+                                - ''
+                                - 'continous'
+                                - 'hourly'
+                                - 'daily'
+                                - 'weekly'
+                                - 'monthly'
+                                - 'quarterly'
+                                - 'yearly'
+                                - 'on_demand'
+                                - 'irregular'
+                                - 'one_time'
+                                - 'unknown'
+                              enumNames:
+                                - 'Välj...'
+                                - 'Kontinuerlig'
+                                - 'Timvis'
+                                - 'Daglig'
+                                - 'Veckovis'
+                                - 'Månadsvis'
+                                - 'Kvartalsvis'
+                                - 'Årligen'
+                                - 'Vid behov'
+                                - 'Oregelbundet'
+                                - 'Engångsinsamling'
+                                - 'Okänd'
                     # --- Filbaserad databas ---
                     - properties:
                         fileType:
