@@ -230,10 +230,11 @@ spec:
                                     type: string
                                     title: Våglängdsintervall
                                     description: Ange våglängdsintervall och enhet.
-                            nullValue:
+                            noData:
                               type: string
-                              title: Null-värde
-                              description: Den siffra som motsvarar null.
+                              title: NoData-värde
+                              maxLength: 30
+                              description: Det värde som anger saknade data.
                             isCatalogue:
                               type: boolean
                               title: Källan är en katalog
