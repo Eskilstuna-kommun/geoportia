@@ -44,8 +44,54 @@ export const GeoPortiaMetadataField = (
     return identity.userEntityRef || null;
   }, [identityApi]);
 
+  const templateFormData = formContext?.formData as
+    | Record<string, unknown>
+    | undefined;
+  const toDisplayValue = (value: unknown): string | undefined =>
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    value.trim() !== 'Välj...'
+      ? value
+      : undefined;
+  const getMetadataValue = (
+    sectionName: string,
+    fieldName: string,
+  ): string | undefined => {
+    const section = templateFormData?.[sectionName];
+    if (!section || typeof section !== 'object' || Array.isArray(section)) {
+      return undefined;
+    }
+
+    const metadata = (section as Record<string, unknown>).metadata;
+    if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
+      return undefined;
+    }
+
+    const value = (metadata as Record<string, unknown>)[fieldName];
+    return toDisplayValue(value);
+  };
+
+  const currentFieldMetadata =
+    formData?.metadata &&
+    typeof formData.metadata === 'object' &&
+    !Array.isArray(formData.metadata)
+      ? (formData.metadata as Record<string, unknown>)
+      : undefined;
+
   // TODO: Implement proper state management for sidebar data
-  const panelData = { uuid: undefined, createdAt: undefined, createdBy: undefined, attachedFiles: [] as { name: string }[], adminComment: '' };
+  const panelData = {
+    uuid: undefined,
+    title:
+      getMetadataValue('generalInfo', 'title') ??
+      toDisplayValue(currentFieldMetadata?.title),
+    securityClass:
+      getMetadataValue('security', 'securityClass') ??
+      toDisplayValue(currentFieldMetadata?.securityClass),
+    createdAt: undefined,
+    createdBy: undefined,
+    attachedFiles: [] as { name: string }[],
+    adminComment: '',
+  };
   const updateFiles = () => {};
   const updateComment = () => {};
   
@@ -283,6 +329,8 @@ export const GeoPortiaMetadataField = (
   const renderSidebar = () => (
     <MetadataInfoPanel
       uuid={panelData.uuid}
+      title={panelData.title}
+      securityClass={panelData.securityClass}
       createdAt={panelData.createdAt}
       createdBy={panelData.createdBy}
       attachedFiles={panelData.attachedFiles}
