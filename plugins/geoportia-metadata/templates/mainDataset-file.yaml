@@ -419,10 +419,8 @@ spec:
                   title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
-                'ui:field': SearchAndFillFieldTemplate
+                'ui:field': SearchAndFillField
                 'ui:options':
-                  valueFieldName: source
-                  textFieldName: sourceText
                   selectLabel: Källa
                   textLabel: Källa (fritext)
                   rows: 2
@@ -430,29 +428,18 @@ spec:
                     - id: 'Välj...'
                       name: 'Välj...'
                       description: ''
-                    - id: 'Egen datafångst'
-                      name: 'Egen datafångst'
-                      description: 'Egen datafångst'
-                    - id: 'Lantmäteriet'
-                      name: 'Lantmäteriet'
-                      description: 'Lantmäteriet'
-                    - id: 'Trafikverket'
-                      name: 'Trafikverket'
-                      description: 'Trafikverket'
-                    - id: 'SCB'
-                      name: 'SCB'
-                      description: 'SCB'
-                    - id: 'Annan myndighet'
-                      name: 'Annan myndighet'
-                      description: 'Annan myndighet'
-                    - id: 'Privat aktör'
-                      name: 'Privat aktör'
-                      description: 'Privat aktör'
-                    - id: 'Annat'
-                      name: 'Annat'
-                      description: 'Annat'
-              sourceText:
-                'ui:widget': hidden
+                    - id: 'Inte känt - När information saknas'
+                      name: 'Inte känt - När information saknas'
+                      description: 'Inte känt - När information saknas'
+                    - id: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      name: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      description: 'Inte dokumenterat - När information finns men ej är inskriven'
+                    - id: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      name: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      description: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                    - id: 'Originaldata'
+                      name: 'Originaldata'
+                      description: 'Originaldata'
               qualityText:
                 'ui:widget': 'textarea'
                 'ui:options':

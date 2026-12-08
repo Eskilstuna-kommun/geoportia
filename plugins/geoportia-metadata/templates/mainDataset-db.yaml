@@ -473,18 +473,16 @@ spec:
             geoportiaMetadataSchema:
               properties:
                 source:
-                  type: string
-                  title: Källa
-                  enum:
-                    - 'Välj...'
-                    - 'Inte känt - När information saknas'
-                    - 'Inte dokumenterat - När information finns men ej är inskriven'
-                    - 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
-                    - 'Originaldata'
-                  default: 'Välj...'
-                sourceText:
-                  type: string
-                  title: Källa (fritext)
+                  type: object
+                  title: Källa                  
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Källa
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Källa (fritext)
                 quality:
                   type: string
                   title: Kvalitet
@@ -534,7 +532,7 @@ spec:
                   title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
-                'ui:field': SearchAndFillFieldTemplate
+                'ui:field': SearchAndFillField
                 'ui:options':
                   selectLabel: Källa
                   textLabel: Källa (fritext)
@@ -543,27 +541,18 @@ spec:
                     - id: 'Välj...'
                       name: 'Välj...'
                       description: ''
-                    - id: 'Egen datafångst'
-                      name: 'Egen datafångst'
-                      description: 'Egen datafångst'
-                    - id: 'Lantmäteriet'
-                      name: 'Lantmäteriet'
-                      description: 'Lantmäteriet'
-                    - id: 'Trafikverket'
-                      name: 'Trafikverket'
-                      description: 'Trafikverket'
-                    - id: 'SCB'
-                      name: 'SCB'
-                      description: 'SCB'
-                    - id: 'Annan myndighet'
-                      name: 'Annan myndighet'
-                      description: 'Annan myndighet'
-                    - id: 'Privat aktör'
-                      name: 'Privat aktör'
-                      description: 'Privat aktör'
-                    - id: 'Annat'
-                      name: 'Annat'
-                      description: 'Annat'
+                    - id: 'Inte känt - När information saknas'
+                      name: 'Inte känt - När information saknas'
+                      description: 'Inte känt - När information saknas'
+                    - id: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      name: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      description: 'Inte dokumenterat - När information finns men ej är inskriven'
+                    - id: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      name: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      description: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                    - id: 'Originaldata'
+                      name: 'Originaldata'
+                      description: 'Originaldata'
               qualityText:
                 'ui:widget': 'textarea'
                 'ui:options':
