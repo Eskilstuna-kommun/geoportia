@@ -511,12 +511,16 @@ spec:
                     - 'Skärmdigitalisering. Skanningsdata'
                   default: 'Välj...'
                 processingSteps:
-                  type: string
+                  type: object
                   title: Bearbetningssteg
-                  default: 'Välj...'
-                processingStepsText:
-                  type: string
-                  title: Bearbetningssteg (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Bearbetningssteg
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
                 'ui:field': SearchAndFillField
@@ -565,11 +569,9 @@ spec:
                     - id: 'Annat'
                       name: 'Annat'
                       description: 'Annat'
-              processingStepsText:
-                'ui:widget': 'textarea'
+              processingSteps:
+                'ui:field': SearchAndFillField
                 'ui:options':
-                  valueFieldName: processingSteps
-                  textFieldName: processingStepsText
                   selectLabel: Bearbetningssteg
                   textLabel: Bearbetningssteg (fritext)
                   rows: 4
@@ -601,8 +603,6 @@ spec:
                     - id: 'Annat'
                       name: 'Annat'
                       description: 'Annat'
-              processingStepsText:
-                'ui:widget': 'hidden'
 
     # ============================================================
     # 5. Säkerhet och åtkomst
