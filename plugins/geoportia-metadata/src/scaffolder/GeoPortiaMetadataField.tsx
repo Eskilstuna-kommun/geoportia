@@ -14,6 +14,7 @@ import { useAsync } from 'react-use';
 import { JsonObject } from '@backstage/types';
 
 import { customWidgets } from './widgets';
+import { SearchAndFillField } from './SearchAndFillField';
 import { createCustomTemplates } from './templates';
 import { TableArrayFieldTemplate } from './TableArrayFieldTemplate';
 import { MetadataInfoPanel } from './MetadataInfoPanel';
@@ -44,8 +45,54 @@ export const GeoPortiaMetadataField = (
     return identity.userEntityRef || null;
   }, [identityApi]);
 
+  const templateFormData = formContext?.formData as
+    | Record<string, unknown>
+    | undefined;
+  const toDisplayValue = (value: unknown): string | undefined =>
+    typeof value === 'string' &&
+    value.trim() !== '' &&
+    value.trim() !== 'Välj...'
+      ? value
+      : undefined;
+  const getMetadataValue = (
+    sectionName: string,
+    fieldName: string,
+  ): string | undefined => {
+    const section = templateFormData?.[sectionName];
+    if (!section || typeof section !== 'object' || Array.isArray(section)) {
+      return undefined;
+    }
+
+    const metadata = (section as Record<string, unknown>).metadata;
+    if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
+      return undefined;
+    }
+
+    const value = (metadata as Record<string, unknown>)[fieldName];
+    return toDisplayValue(value);
+  };
+
+  const currentFieldMetadata =
+    formData?.metadata &&
+    typeof formData.metadata === 'object' &&
+    !Array.isArray(formData.metadata)
+      ? (formData.metadata as Record<string, unknown>)
+      : undefined;
+
   // TODO: Implement proper state management for sidebar data
-  const panelData = { uuid: undefined, createdAt: undefined, createdBy: undefined, attachedFiles: [] as { name: string }[], adminComment: '' };
+  const panelData = {
+    uuid: undefined,
+    title:
+      getMetadataValue('generalInfo', 'title') ??
+      toDisplayValue(currentFieldMetadata?.title),
+    securityClass:
+      getMetadataValue('security', 'securityClass') ??
+      toDisplayValue(currentFieldMetadata?.securityClass),
+    createdAt: undefined,
+    createdBy: undefined,
+    attachedFiles: [] as { name: string }[],
+    adminComment: '',
+  };
   const updateFiles = () => {};
   const updateComment = () => {};
   
@@ -161,7 +208,7 @@ export const GeoPortiaMetadataField = (
   }, [metadataSchema, isArraySchema, onChange]);
 
   //Callback to update fields - used by DropdownTextboxWidget
-  const updateMetadataFields = useCallback(
+  /*const updateMetadataFields = useCallback(
     (updates: Record<string, unknown>) => {
       if (
         !metadataSchema ||
@@ -175,7 +222,7 @@ export const GeoPortiaMetadataField = (
       onChange({ schema: metadataSchema, metadata });
     },
     [metadataSchema, isArraySchema, onChange],
-  );
+  );*/
 
   // Callback to update an existing item in root array
   const updateArrayItem = useCallback((index: number, item: unknown) => {
@@ -201,7 +248,7 @@ export const GeoPortiaMetadataField = (
       addArrayItem: isArraySchema ? addArrayItem : undefined,
       updateArrayItem: isArraySchema ? updateArrayItem : undefined,
       deleteArrayItem: isArraySchema ? deleteArrayItem : undefined,
-      updateMetadataFields: isArraySchema ? undefined : updateMetadataFields,
+      //updateMetadataFields: isArraySchema ? undefined : updateMetadataFields,
       parentFormData: formData?.metadata,
     }),
     [
@@ -209,7 +256,7 @@ export const GeoPortiaMetadataField = (
       addArrayItem,
       updateArrayItem,
       deleteArrayItem,
-      updateMetadataFields,
+      //updateMetadataFields,
       formData?.metadata,
     ],
   );
@@ -298,7 +345,10 @@ export const GeoPortiaMetadataField = (
         idPrefix="geoportia-metadata"
         templates={templates}
         widgets={customWidgets}
-        fields={registry?.fields}
+        fields={{
+          ...registry?.fields,
+          SearchAndFillField,
+        }}
         formContext={rjsfFormContext}
         liveValidate
         showErrorList={false}
@@ -311,6 +361,8 @@ export const GeoPortiaMetadataField = (
   const renderSidebar = () => (
     <MetadataInfoPanel
       uuid={panelData.uuid}
+      title={panelData.title}
+      securityClass={panelData.securityClass}
       createdAt={panelData.createdAt}
       createdBy={panelData.createdBy}
       attachedFiles={panelData.attachedFiles}
