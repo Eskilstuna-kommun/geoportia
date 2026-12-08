@@ -363,35 +363,27 @@ spec:
             geoportiaMetadataSchema:
               properties:
                 source:
-                  type: string
-                  title: Källa
-                  enum:
-                    - 'Välj...'
-                    - 'Egen datafångst'
-                    - 'Lantmäteriet'
-                    - 'Trafikverket'
-                    - 'SCB'
-                    - 'Annan myndighet'
-                    - 'Privat aktör'
-                    - 'Annat'
-                  default: 'Välj...'
-                sourceText:
-                  type: string
-                  title: Källa (fritext)
+                  type: object
+                  title: Källa                  
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Källa
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Källa (fritext)
                 quality:
-                  type: string
+                  type: object
                   title: Kvalitet
-                  enum:
-                    - 'Välj...'
-                    - 'Hög'
-                    - 'Medel'
-                    - 'Låg'
-                    - 'Ej bedömd'
-                    - 'Annat'
-                  default: 'Välj...'
-                qualityText:
-                  type: string
-                  title: Kvalitet (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Kvalitet
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Kvalitet (fritext)
                 dataCollectionMethod:
                   type: string
                   title: Datainsamlingsmetod
@@ -406,35 +398,98 @@ spec:
                     - 'Annat'
                   default: 'Välj...'
                 processingSteps:
-                  type: string
+                  type: object
                   title: Bearbetningssteg
-                  enum:
-                    - 'Välj...'
-                    - 'Ingen bearbetning'
-                    - 'Filtrering / urval'
-                    - 'Sammanslagning / aggregering'
-                    - 'Topologisk rensning'
-                    - 'Generalisering'
-                    - 'Konvertering mellan format'
-                    - 'Beräkning av nya attribut'
-                    - 'Annat'
-                  default: 'Välj...'
-                processingStepsText:
-                  type: string
-                  title: Bearbetningssteg (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Bearbetningssteg
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
-              sourceText:
-                'ui:widget': 'textarea'
+              source:
+                'ui:field': SearchAndFillField
                 'ui:options':
+                  selectLabel: Källa
+                  textLabel: Källa (fritext)
                   rows: 2
-              qualityText:
-                'ui:widget': 'textarea'
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Inte känt - När information saknas'
+                      name: 'Inte känt - När information saknas'
+                      description: 'Inte känt - När information saknas'
+                    - id: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      name: 'Inte dokumenterat - När information finns men ej är inskriven'
+                      description: 'Inte dokumenterat - När information finns men ej är inskriven'
+                    - id: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      name: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                      description: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                    - id: 'Originaldata'
+                      name: 'Originaldata'
+                      description: 'Originaldata'
+              quality:
+                'ui:field': SearchAndFillField
                 'ui:options':
+                  selectLabel: Kvalitet
+                  textLabel: Kvalitet (fritext)
                   rows: 2
-              processingStepsText:
-                'ui:widget': 'textarea'
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Hög'
+                      name: 'Hög'
+                      description: 'Hög'
+                    - id: 'Medel'
+                      name: 'Medel'
+                      description: 'Medel'
+                    - id: 'Låg'
+                      name: 'Låg'
+                      description: 'Låg'
+                    - id: 'Ej bedömd'
+                      name: 'Ej bedömd'
+                      description: 'Ej bedömd'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
+              processingSteps:
+                'ui:field': SearchAndFillField
                 'ui:options':
+                  selectLabel: Bearbetningssteg
+                  textLabel: Bearbetningssteg (fritext)
                   rows: 4
+                  choices:
+                    - id: 'Välj...'
+                      name: 'Välj...'
+                      description: ''
+                    - id: 'Ingen bearbetning'
+                      name: 'Ingen bearbetning'
+                      description: 'Ingen bearbetning'
+                    - id: 'Filtrering / urval'
+                      name: 'Filtrering / urval'
+                      description: 'Filtrering / urval'
+                    - id: 'Sammanslagning / aggregering'
+                      name: 'Sammanslagning / aggregering'
+                      description: 'Sammanslagning / aggregering'
+                    - id: 'Topologisk rensning'
+                      name: 'Topologisk rensning'
+                      description: 'Topologisk rensning'
+                    - id: 'Generalisering'
+                      name: 'Generalisering'
+                      description: 'Generalisering'
+                    - id: 'Konvertering mellan format'
+                      name: 'Konvertering mellan format'
+                      description: 'Konvertering mellan format'
+                    - id: 'Beräkning av nya attribut'
+                      name: 'Beräkning av nya attribut'
+                      description: 'Beräkning av nya attribut'
+                    - id: 'Annat'
+                      name: 'Annat'
+                      description: 'Annat'
 
     # ============================================================
     # 5. Säkerhet och åtkomst

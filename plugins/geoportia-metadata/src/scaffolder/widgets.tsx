@@ -6,6 +6,7 @@ import { DatabaseSelectWidget } from './DatabaseSelectWidget';
 import { UserSearchWidget } from './UserSearchWidget';
 import { TableSelectWidget } from './TableSelectWidget';
 
+
 const useMultiSelectStyles = makeStyles((theme) => ({
   chips: {
     display: 'flex',
@@ -183,3 +184,5 @@ export const customWidgets = {
   UserSearchWidget: UserSearchWidget,
   TableSelectWidget: TableSelectWidget,
 };
+
+
