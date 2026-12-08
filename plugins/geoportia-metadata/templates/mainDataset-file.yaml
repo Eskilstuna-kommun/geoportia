@@ -172,29 +172,102 @@ spec:
                               enum:
                                 - 'Välj...'
                                 - 'GeoTIFF'
-                                - 'ECW'
+                                - 'TIFF'
+                                - 'ERDAS Imagine'
+                                - 'JPEG'
                                 - 'JPEG2000'
-                                - 'IMG (ERDAS)'
                                 - 'PNG'
-                                - 'JPG'
-                                - 'MrSID'
+                                - 'GIF'
+                                - 'BMP'
+                                - 'NITF'
+                                - 'ENVI'
+                                - 'BIL'
+                                - 'BSQ'
+                                - 'BIP'
                                 - 'Annat'
                               default: 'Välj...'
                             resolution:
-                              type: string
+                              type: number
                               title: Upplösning
+                              multipleOf: 0.01
                             bands:
-                              type: string
+                              type: array
                               title: Band
-                              description: Specifikation av band (väntar på förtydligande av datamodell).
-                            nullValue:
+                              items:
+                                type: object
+                                required:
+                                  - bandType
+                                  - wavelengthInterval
+                                properties:
+                                  bandType:
+                                    type: string
+                                    title: Bandtyp
+                                    enum:
+                                      - 'Red'
+                                      - 'Green'
+                                      - 'Blue'
+                                      - 'Near Infrared (NIR)'
+                                      - 'Red Edge'
+                                      - 'Short-Wave Infrared 1 (SWIR 1)'
+                                      - 'Short-Wave Infrared 2 (SWIR 2)'
+                                      - 'Thermal Infrared'
+                                      - 'Panchromatic'
+                                      - 'Water Vapor'
+                                      - 'Cirrus'
+                                      - 'Alpha / Transparency'
+                                      - 'Elevation'
+                                      - 'Slope'
+                                      - 'Aspect'
+                                      - 'Radar VV'
+                                      - 'Radar VH'
+                                      - 'Radar HH'
+                                      - 'Radar HV'
+                                      - 'Classified Raster'
+                                      - 'Palette Index'
+                                      - 'Quality Mask'
+                                      - 'Other'
+                                  wavelengthInterval:
+                                    type: string
+                                    title: Våglängdsintervall
+                                    description: Ange våglängdsintervall och enhet.
+                            noData:
                               type: string
-                              title: Null-värde
-                              description: Den siffra som motsvarar null.
+                              title: NoData-värde
+                              maxLength: 30
+                              description: Det värde som anger saknade data.
+                            isCatalogue:
+                              type: boolean
+                              title: Källan är en katalog
+                              default: false
                             temporalResolution:
                               type: string
                               title: Temporal upplösning
-
+                              enum:
+                                - ''
+                                - 'continous'
+                                - 'hourly'
+                                - 'daily'
+                                - 'weekly'
+                                - 'monthly'
+                                - 'quarterly'
+                                - 'yearly'
+                                - 'on_demand'
+                                - 'irregular'
+                                - 'one_time'
+                                - 'unknown'
+                              enumNames:
+                                - 'Välj...'
+                                - 'Kontinuerlig'
+                                - 'Timvis'
+                                - 'Daglig'
+                                - 'Veckovis'
+                                - 'Månadsvis'
+                                - 'Kvartalsvis'
+                                - 'Årligen'
+                                - 'Vid behov'
+                                - 'Oregelbundet'
+                                - 'Engångsinsamling'
+                                - 'Okänd'
                     # --- Filbaserad databas ---
                     - properties:
                         fileType:
@@ -250,7 +323,12 @@ spec:
                                 - 'Punkt'
                                 - 'Ingen geometri'
                               default: 'Välj...'
-            geoportiaMetadataUiSchema: {}
+            geoportiaMetadataUiSchema:
+              raster:
+                bands:
+                  'ui:options':
+                    addButtonText: 'Lägg till band'
+                    emptyMessage: 'Inga band ännu. Lägg till ett band med bandtyp och våglängdsintervall.'
 
     # ============================================================
     # 3. Ägarskap och förvaltning

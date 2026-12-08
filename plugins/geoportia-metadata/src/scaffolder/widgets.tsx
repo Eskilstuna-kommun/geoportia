@@ -1,5 +1,6 @@
-import type { WidgetProps, EnumOptionsType } from '@rjsf/utils';
+import React from 'react';
 import { TextField, FormControl, Select, MenuItem, Checkbox, ListItemText, Chip, Box } from '@material-ui/core';
+import type { WidgetProps, EnumOptionsType } from '@rjsf/utils';
 import { makeStyles } from '@material-ui/core/styles';
 import { DatasetSelectWithModal } from './DatasetSelectWithModal';
 import { DatabaseSelectWidget } from './DatabaseSelectWidget';
@@ -22,16 +23,26 @@ const useMultiSelectStyles = makeStyles((theme) => ({
 }));
 
 export const FullWidthTextWidget = (props: WidgetProps) => {
-  const { id, readonly, disabled, value, onChange, onBlur, onFocus, uiSchema } = props;
+  const { id, readonly, disabled, value, onChange, onBlur, onFocus, uiSchema, schema } = props;
   const rows = uiSchema?.['ui:options']?.rows as number | undefined;
   const multiline = rows !== undefined && rows > 1;
+  const hasHundredthsStep = schema.type === 'number' && schema.multipleOf === 0.01;
 
   return (
     <TextField
       id={id}
+      type={hasHundredthsStep ? 'text' : undefined}
+      inputProps={hasHundredthsStep ? { inputMode: 'decimal' } : undefined}
       disabled={disabled || readonly}
       value={value ?? ''}
-      onChange={(e) => onChange(e.target.value === '' ? undefined : e.target.value)}
+      onChange={event => {
+        const nextValue = event.target.value;
+        if (hasHundredthsStep && !/^[+-]?\d*(?:[.,]\d{0,2})?$/.test(nextValue)) {
+          return;
+        }
+        const valueToSend = hasHundredthsStep ? nextValue.replace(',', '.') : nextValue;
+        onChange(valueToSend === '' ? undefined : valueToSend);
+      }}
       onBlur={(e) => onBlur && onBlur(id, e.target.value)}
       onFocus={(e) => onFocus && onFocus(id, e.target.value)}
       fullWidth
