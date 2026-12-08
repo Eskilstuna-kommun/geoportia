@@ -484,12 +484,16 @@ spec:
                       type: string
                       title: Källa (fritext)
                 quality:
-                  type: string
+                  type: object
                   title: Kvalitet
-                  default: 'Välj...'
-                qualityText:
-                  type: string
-                  title: Kvalitet (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Kvalitet
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Kvalitet (fritext)
                 dataCollectionMethod:
                   type: string
                   title: Datainsamlingsmetod
@@ -546,11 +550,9 @@ spec:
                     - id: 'Originaldata'
                       name: 'Originaldata'
                       description: 'Originaldata'
-              qualityText:
-                'ui:widget': 'textarea'
+              quality:
+                'ui:field': SearchAndFillField
                 'ui:options':
-                  valueFieldName: quality
-                  textFieldName: qualityText
                   selectLabel: Kvalitet
                   textLabel: Kvalitet (fritext)
                   rows: 2
@@ -573,8 +575,6 @@ spec:
                     - id: 'Annat'
                       name: 'Annat'
                       description: 'Annat'
-              qualityText:
-                'ui:widget': 'hidden'
               processingStepsText:
                 'ui:widget': 'textarea'
                 'ui:options':
