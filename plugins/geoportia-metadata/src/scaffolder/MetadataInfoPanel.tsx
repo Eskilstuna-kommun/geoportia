@@ -98,6 +98,8 @@ export interface AttachedFile {
 
 export interface MetadataInfoPanelProps {
   uuid?: string;
+  title?: string;
+  securityClass?: string;
   createdAt?: string;
   createdBy?: string;
   attachedFiles: AttachedFile[];
@@ -108,6 +110,8 @@ export interface MetadataInfoPanelProps {
 
 export const MetadataInfoPanel: React.FC<MetadataInfoPanelProps> = ({
   uuid,
+  title,
+  securityClass,
   createdAt,
   createdBy,
   attachedFiles,
@@ -181,6 +185,24 @@ export const MetadataInfoPanel: React.FC<MetadataInfoPanelProps> = ({
 
   return (
     <Box className={classes.sidebar}>
+      {title && (
+        <Box mb={2}>
+          <Typography variant="caption" color="textSecondary">
+            Titel:
+          </Typography>
+          <Typography>{title}</Typography>
+        </Box>
+      )}
+
+      {securityClass && (
+        <Box mb={2}>
+          <Typography variant="caption" color="textSecondary">
+            Skyddsklass:
+          </Typography>
+          <Typography>{securityClass}</Typography>
+        </Box>
+      )}
+
       {uuid && (
         <Box mb={2}>
           <Typography variant="caption" color="textSecondary">

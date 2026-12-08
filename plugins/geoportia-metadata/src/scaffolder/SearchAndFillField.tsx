@@ -1,4 +1,4 @@
-// SearchAndFillFieldTemplate.tsx
+// SearchAndFillField.tsx
 
 import type { FieldProps } from '@rjsf/utils';
 import { TextField, FormControl, Select, MenuItem, InputLabel } from '@material-ui/core';
@@ -26,7 +26,7 @@ type SearchAndFillValue = {
 
 
 
-export const SearchAndFillFieldTemplate = (props: FieldProps) => {
+export const SearchAndFillField = (props: FieldProps) => {
   const {
     idSchema,
     readonly,

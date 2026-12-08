@@ -37,9 +37,11 @@ spec:
                 title:
                   type: string
                   title: Titel
+                  maxLength: 100
                 summary:
                   type: string
                   title: Sammanfattning
+                  maxLength: 1000
                 subjectArea:
                   type: array
                   title: Ämnesområde
@@ -94,7 +96,7 @@ spec:
                   default: 'Välj...'
             geoportiaMetadataUiSchema:
               summary:
-                'ui:widget': 'textarea'
+                'ui:widget': CharacterCountTextareaWidget
                 'ui:options':
                   rows: 4
               subjectArea:
@@ -471,16 +473,18 @@ spec:
             geoportiaMetadataSchema:
               properties:
                 source:
-                  type: object
-                  title: Källa                  
-                  properties:
-                    selectedOption:
-                      type: string
-                      title: Källa
-                      description: Välj från listan eller skriv in fritext.
-                    text:
-                      type: string
-                      title: Källa (fritext)
+                  type: string
+                  title: Källa
+                  enum:
+                    - 'Välj...'
+                    - 'Inte känt - När information saknas'
+                    - 'Inte dokumenterat - När information finns men ej är inskriven'
+                    - 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
+                    - 'Originaldata'
+                  default: 'Välj...'
+                sourceText:
+                  type: string
+                  title: Källa (fritext)
                 quality:
                   type: string
                   title: Kvalitet
@@ -500,13 +504,16 @@ spec:
                   title: Datainsamlingsmetod
                   enum:
                     - 'Välj...'
-                    - 'Manuell digitalisering'
-                    - 'Fältmätning'
-                    - 'Fjärranalys'
-                    - 'Skanning'
-                    - 'Import från annan källa'
-                    - 'Beräknad / härledd'
-                    - 'Annat'
+                    - 'Analys'
+                    - 'Fotogrammetrisk. Digital (Digital kamera, DMC)'
+                    - 'Geodetisk. Annan'
+                    - 'Geodetisk. Nätversk-RTK'
+                    - 'Ingen information'
+                    - 'Katografiskt läge'
+                    - 'Mobiltelefon/Surfplatta'
+                    - 'Skärmdigitalisering. Annat underlag'
+                    - 'Skärmdigitalisering. Ortofoto underlag'
+                    - 'Skärmdigitalisering. Skanningsdata'
                   default: 'Välj...'
                 processingSteps:
                   type: string
