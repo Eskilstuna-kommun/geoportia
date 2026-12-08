@@ -363,12 +363,16 @@ spec:
             geoportiaMetadataSchema:
               properties:
                 source:
-                  type: string
+                  type: object
                   title: Källa                  
-                  default: 'Välj...'
-                sourceText:
-                  type: string
-                  title: Källa (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Källa
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Källa (fritext)
                 quality:
                   type: string
                   title: Kvalitet
@@ -415,7 +419,7 @@ spec:
                   title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
-                'ui:widget': DropdownTextBoxWidget
+                'ui:field': SearchAndFillFieldTemplate
                 'ui:options':
                   valueFieldName: source
                   textFieldName: sourceText

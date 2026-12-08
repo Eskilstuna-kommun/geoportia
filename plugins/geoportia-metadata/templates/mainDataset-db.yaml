@@ -31,6 +31,9 @@ spec:
                 - geographicExtent
                 - metadataStatus
               properties:
+                datasetName:
+                  type: string
+                  title: Datamängdsnamn
                 title:
                   type: string
                   title: Titel
@@ -126,9 +129,6 @@ spec:
                     - 'Vektor'
                     - 'Tabell'
                   default: 'Välj...'
-                datasetName:
-                  type: string
-                  title: Datamängdsnamn
               # Conditional subsections: only render the block matching the
               # selected dataType. RJSF merges the matching `oneOf` branch into
               # the form schema.
@@ -471,12 +471,16 @@ spec:
             geoportiaMetadataSchema:
               properties:
                 source:
-                  type: string
+                  type: object
                   title: Källa                  
-                  default: 'Välj...'
-                sourceText:
-                  type: string
-                  title: Källa (fritext)
+                  properties:
+                    selectedOption:
+                      type: string
+                      title: Källa
+                      description: Välj från listan eller skriv in fritext.
+                    text:
+                      type: string
+                      title: Källa (fritext)
                 quality:
                   type: string
                   title: Kvalitet
@@ -523,10 +527,8 @@ spec:
                   title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
-                'ui:widget': DropdownTextBoxWidget
+                'ui:field': SearchAndFillFieldTemplate
                 'ui:options':
-                  valueFieldName: source
-                  textFieldName: sourceText
                   selectLabel: Källa
                   textLabel: Källa (fritext)
                   rows: 2
@@ -555,8 +557,6 @@ spec:
                     - id: 'Annat'
                       name: 'Annat'
                       description: 'Annat'
-              sourceText:
-                'ui:widget': hidden
               qualityText:
                 'ui:widget': 'textarea'
                 'ui:options':

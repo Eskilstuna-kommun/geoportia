@@ -14,6 +14,7 @@ import { useAsync } from 'react-use';
 import { JsonObject } from '@backstage/types';
 
 import { customWidgets } from './widgets';
+import { SearchAndFillFieldTemplate } from './SearchAndFillFieldTemplate';
 import { createCustomTemplates } from './templates';
 import { TableArrayFieldTemplate } from './TableArrayFieldTemplate';
 import { MetadataInfoPanel } from './MetadataInfoPanel';
@@ -161,7 +162,7 @@ export const GeoPortiaMetadataField = (
   }, [metadataSchema, isArraySchema, onChange]);
 
   //Callback to update fields - used by DropdownTextboxWidget
-  const updateMetadataFields = useCallback(
+  /*const updateMetadataFields = useCallback(
     (updates: Record<string, unknown>) => {
       if (
         !metadataSchema ||
@@ -175,7 +176,7 @@ export const GeoPortiaMetadataField = (
       onChange({ schema: metadataSchema, metadata });
     },
     [metadataSchema, isArraySchema, onChange],
-  );
+  );*/
 
   // Callback to update an existing item in root array
   const updateArrayItem = useCallback((index: number, item: unknown) => {
@@ -201,7 +202,7 @@ export const GeoPortiaMetadataField = (
       addArrayItem: isArraySchema ? addArrayItem : undefined,
       updateArrayItem: isArraySchema ? updateArrayItem : undefined,
       deleteArrayItem: isArraySchema ? deleteArrayItem : undefined,
-      updateMetadataFields: isArraySchema ? undefined : updateMetadataFields,
+      //updateMetadataFields: isArraySchema ? undefined : updateMetadataFields,
       parentFormData: formData?.metadata,
     }),
     [
@@ -209,7 +210,7 @@ export const GeoPortiaMetadataField = (
       addArrayItem,
       updateArrayItem,
       deleteArrayItem,
-      updateMetadataFields,
+      //updateMetadataFields,
       formData?.metadata,
     ],
   );
@@ -298,7 +299,10 @@ export const GeoPortiaMetadataField = (
         idPrefix="geoportia-metadata"
         templates={templates}
         widgets={customWidgets}
-        fields={registry?.fields}
+        fields={{
+          ...registry?.fields,
+          SearchAndFillFieldTemplate,
+        }}
         formContext={rjsfFormContext}
         liveValidate
         showErrorList={false}
