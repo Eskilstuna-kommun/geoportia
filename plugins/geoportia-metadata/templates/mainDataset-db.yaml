@@ -70,19 +70,39 @@ spec:
                       - 'Transporter - infrastruktur och hjälpmedel för att transportera människor och gods'
                   default: []
                 geographicExtent:
-                  type: string
                   title: Geografisk utbredning
-                  enum:
-                    - 'Välj...'
-                    - 'Inte applicerbart'
-                    - 'Ej definierad'
-                    - 'Minimal'
-                    - 'Mälardalen'
-                    - 'Södermanland'
-                    - 'Sverige'
-                    - 'Eskilstuna'
-                    - '4M'
-                  default: 'Välj...'
+                  type: object
+                  required:
+                    - boundingboxtyp
+                  properties:
+                    boundingboxtyp:
+                      type: string
+                      title: Typ av bounding box
+                      enum:
+                        - 'Välj...'
+                        - 'Ej definierad'
+                        - 'Minimal'
+                        - 'Mälardalen'
+                        - 'Södermanland'
+                        - 'Sverige'
+                        - 'Eskilstuna'
+                        - '4M'
+                    west:
+                      type: number
+                      title: Västligaste koordinat
+                      readOnly: true
+                    south:
+                      type: number
+                      title: Södra koordinat
+                      readOnly: true
+                    east:
+                      type: number
+                      title: Östra koordinat
+                      readOnly: true
+                    north:
+                      type: number
+                      title: Nordligaste koordinat
+                      readOnly: true
                 metadataStatus:
                   type: string
                   title: Status metadata
@@ -101,6 +121,41 @@ spec:
                   rows: 4
               subjectArea:
                 'ui:widget': MultiSelectWidget
+              geographicExtent:
+                'ui:field': BoundingBoxField
+                'ui:options':
+                  placeholderValue: 'Välj...'
+                  coordinateDefinitions:
+                    Minimal:
+                      west: 0
+                      south: 0
+                      east: 0
+                      north: 0
+                    Malardalen:
+                      west: 15.50
+                      south: 58.80
+                      east: 19.20
+                      north: 60.30
+                    Sodermanland:
+                      west: 17.98
+                      south: 59.27
+                      east: 18.17
+                      north: 59.35
+                    Sverige:
+                      west: 10.9
+                      south: 55.3
+                      east: 24.2
+                      north: 69.1
+                    Eskilstuna:
+                      west: 15.85
+                      south: 59.14
+                      east: 16.85
+                      north: 59.65
+                    '4M':
+                      west: 0
+                      south: 0
+                      east: 0
+                      north: 0
 
     # ============================================================
     # 2. Datakälla — DB
