@@ -1,9 +1,9 @@
 apiVersion: scaffolder.backstage.io/v1beta3
 kind: Template
 metadata:
-  name: geoportia-metadata-template-db
-  title: Huvuddatamängd — Databasbaserad
-  description: Mall för att samla in metadata för en databasbaserad huvuddatamängd
+  name: geoportia-metadata-template
+  title: Huvuddatamängd
+  description: Mall för att samla in metadata för en huvuddatamängd
 spec:
   owner: user:guest
   type: service
@@ -103,224 +103,366 @@ spec:
                 'ui:widget': MultiSelectWidget
 
     # ============================================================
-    # 2. Datakälla — DB
+    # 2. Datakälla
     # ============================================================
     - title: Datakälla
       properties:
         dataSource:
-          title: Datakälla — DB
+          title: Datakälla
           type: object
           ui:field: GeoPortiaMetadataField
           ui:options:
-            headerTitle: Datakälla — DB
+            headerTitle: Datakälla
             showSidebar: true
             geoportiaMetadataSchema:
               properties:
-                database:
+                sourceType:
                   type: string
-                  title: Databas
-                databaseOwner:
-                  type: string
-                  title: Databasanvändare (dataägare)
-                dataType:
-                  type: string
-                  title: Datatyp
+                  title: Datakälla
                   enum:
-                    - 'Välj...'
-                    - 'Raster'
-                    - 'Vektor'
-                    - 'Tabell'
-                  default: 'Välj...'
-              # Conditional subsections: only render the block matching the
-              # selected dataType. RJSF merges the matching `oneOf` branch into
-              # the form schema.
+                    - db
+                    - file
+                  enumNames:
+                    - Databas
+                    - Fil
+                  default: db
               dependencies:
-                dataType:
+                sourceType:
                   oneOf:
-                    # Placeholder branch — nothing extra rendered for "Välj..."
                     - properties:
+                        sourceType:
+                          enum:
+                            - db
+                        database:
+                          type: string
+                          title: Databas
+                        databaseOwner:
+                          type: string
+                          title: Databasanvändare (dataägare)
                         dataType:
+                          type: string
+                          title: Datatyp
                           enum:
                             - 'Välj...'
-
-                    # --- Raster ---
-                    - properties:
-                        dataType:
-                          enum:
                             - 'Raster'
-                        raster:
-                          type: object
-                          title: Raster
-                          properties:
-                            resolution:
-                              type: string
-                              title: Upplösning
-                            bands:
-                              type: string
-                              title: Band
-                              description: Specifikation av band (väntar på förtydligande av datamodell).
-                            nullValue:
-                              type: string
-                              title: Null-värde
-                            temporalResolution:
-                              type: string
-                              title: Temporal upplösning
-                            spatialReferenceSystem:
-                              type: string
-                              title: Spatialt referenssystem
-                              description: Lagras som EPSG-kod.
-                              enum:
-                                - ''
-                                - 'EPSG:3006'
-                                - 'EPSG:4326'
-                                - 'EPSG:3010'
-                              enumNames:
-                                - 'Välj...'
-                                - 'SWEREF99 TM (EPSG:3006)'
-                                - 'WGS 84 (EPSG:4326)'
-                                - 'SWEREF99 16 30 (EPSG:3010)'
-                              default: ''
-
-                    # --- Vektor ---
-                    - properties:
-                        dataType:
-                          enum:
                             - 'Vektor'
-                        vector:
-                          type: object
-                          title: Vektor
-                          properties:
-                            geometryType:
-                              type: string
-                              title: Geometrityp
-                              description: ESRI-/PostGIS-specifika alternativ.
-                              enum:
-                                - 'Välj...'
-                                - 'Punkt'
-                                - 'Linje'
-                                - 'Yta'
-                                - 'Multipoint'
-                                - 'Multilinje'
-                                - 'Multipolygon'
-                                - 'Ingen geometri'
-                              default: 'Välj...'
-                            allowAttachments:
-                              type: boolean
-                              title: Tillåt bilagor
-                              description: ESRI-specifikt.
-                              default: false
-                            spatialReferenceSystem:
-                              type: string
-                              title: Spatialt referenssystem
-                              description: Lagras som EPSG-kod. Styr filtrering av datasetslistan och skapande av nytt dataset.
-                              enum:
-                                - ''
-                                - 'EPSG:3006'
-                                - 'EPSG:4326'
-                                - 'EPSG:3010'
-                              enumNames:
-                                - 'Välj...'
-                                - 'SWEREF99 TM (EPSG:3006)'
-                                - 'WGS 84 (EPSG:4326)'
-                                - 'SWEREF99 16 30 (EPSG:3010)'
-                              default: ''
-                            dataset:
-                              type: string
-                              title: Dataset
-                              description: Välj befintligt eller skapa nytt (ESRI-specifikt).
-                            attributes:
-                              type: array
-                              title: Attributspecifikation
-                              items:
-                                type: object
-                                properties:
-                                  name:
-                                    type: string
-                                    title: Namn
-                                  alias:
-                                    type: string
-                                    title: Alias (FTL-namn)
-                                  description:
-                                    type: string
-                                    title: Beskrivning
-                                  dataFormat:
-                                    type: string
-                                    title: Dataformat
-                                  length:
-                                    type: string
-                                    title: Längd
-                                  securityClass:
-                                    type: string
-                                    title: Skyddsklass
-                                    enum:
-                                      - 'Välj...'
-                                      - 'Inget skyddsbehov'
-                                      - 'Begränsat skyddsbehov'
-                                      - 'Måttligt skyddsbehov'
-                                      - 'Högt skyddsbehov'
-                                      - 'Mycket högt skyddsbehov'
-                                    default: 'Välj...'
-                                  domain:
-                                    type: string
-                                    title: Domän
-                                  allowEmptyValues:
-                                    type: boolean
-                                    title: Tillåt tomma värden
-                                    default: false
-
-                    # --- Tabell ---
-                    - properties:
-                        dataType:
-                          enum:
                             - 'Tabell'
-                        table:
-                          type: object
-                          title: Tabell
-                          properties:
-                            tableEntity:
-                              type: string
-                              title: Tabell
-                              description: Välj från befintliga Table-entiteter som refererar vald databas.
-                            attributes:
-                              type: array
-                              title: Attributspecifikation
-                              items:
-                                type: object
-                                properties:
-                                  name:
-                                    type: string
-                                    title: Namn
-                                  alias:
-                                    type: string
-                                    title: Alias (FTL-namn)
-                                  description:
-                                    type: string
-                                    title: Beskrivning
-                                  dataFormat:
-                                    type: string
-                                    title: Dataformat
-                                  length:
-                                    type: string
-                                    title: Längd
-                                  securityClass:
-                                    type: string
-                                    title: Skyddsklass
-                                    enum:
-                                      - 'Välj...'
-                                      - 'Inget skyddsbehov'
-                                      - 'Begränsat skyddsbehov'
-                                      - 'Måttligt skyddsbehov'
-                                      - 'Högt skyddsbehov'
-                                      - 'Mycket högt skyddsbehov'
-                                    default: 'Välj...'
-                                  domain:
-                                    type: string
-                                    title: Domän
-                                  allowEmptyValues:
-                                    type: boolean
-                                    title: Tillåt tomma värden
-                                    default: false
+                          default: 'Välj...'
+                      dependencies:
+                        dataType:
+                          oneOf:
+                            - properties:
+                                dataType:
+                                  enum:
+                                    - 'Välj...'
+                            - properties:
+                                dataType:
+                                  enum:
+                                    - 'Raster'
+                                raster:
+                                  type: object
+                                  title: Raster
+                                  properties:
+                                    resolution:
+                                      type: string
+                                      title: Upplösning
+                                    bands:
+                                      type: string
+                                      title: Band
+                                      description: Specifikation av band (väntar på förtydligande av datamodell).
+                                    nullValue:
+                                      type: string
+                                      title: Null-värde
+                                    temporalResolution:
+                                      type: string
+                                      title: Temporal upplösning
+                                    spatialReferenceSystem:
+                                      type: string
+                                      title: Spatialt referenssystem
+                                      description: Lagras som EPSG-kod.
+                                      enum:
+                                        - ''
+                                        - 'EPSG:3006'
+                                        - 'EPSG:4326'
+                                        - 'EPSG:3010'
+                                      enumNames:
+                                        - 'Välj...'
+                                        - 'SWEREF99 TM (EPSG:3006)'
+                                        - 'WGS 84 (EPSG:4326)'
+                                        - 'SWEREF99 16 30 (EPSG:3010)'
+                                      default: ''
+                            - properties:
+                                dataType:
+                                  enum:
+                                    - 'Vektor'
+                                vector:
+                                  type: object
+                                  title: Vektor
+                                  properties:
+                                    geometryType:
+                                      type: string
+                                      title: Geometrityp
+                                      description: ESRI-/PostGIS-specifika alternativ.
+                                      enum:
+                                        - 'Välj...'
+                                        - 'Punkt'
+                                        - 'Linje'
+                                        - 'Yta'
+                                        - 'Multipoint'
+                                        - 'Multilinje'
+                                        - 'Multipolygon'
+                                        - 'Ingen geometri'
+                                      default: 'Välj...'
+                                    allowAttachments:
+                                      type: boolean
+                                      title: Tillåt bilagor
+                                      description: ESRI-specifikt.
+                                      default: false
+                                    spatialReferenceSystem:
+                                      type: string
+                                      title: Spatialt referenssystem
+                                      description: Lagras som EPSG-kod. Styr filtrering av datasetslistan och skapande av nytt dataset.
+                                      enum:
+                                        - ''
+                                        - 'EPSG:3006'
+                                        - 'EPSG:4326'
+                                        - 'EPSG:3010'
+                                      enumNames:
+                                        - 'Välj...'
+                                        - 'SWEREF99 TM (EPSG:3006)'
+                                        - 'WGS 84 (EPSG:4326)'
+                                        - 'SWEREF99 16 30 (EPSG:3010)'
+                                      default: ''
+                                    dataset:
+                                      type: string
+                                      title: Dataset
+                                      description: Välj befintligt eller skapa nytt (ESRI-specifikt).
+                                    attributes:
+                                      type: array
+                                      title: Attributspecifikation
+                                      items:
+                                        type: object
+                                        properties:
+                                          name:
+                                            type: string
+                                            title: Namn
+                                          alias:
+                                            type: string
+                                            title: Alias (FTL-namn)
+                                          description:
+                                            type: string
+                                            title: Beskrivning
+                                          dataFormat:
+                                            type: string
+                                            title: Dataformat
+                                          length:
+                                            type: string
+                                            title: Längd
+                                          securityClass:
+                                            type: string
+                                            title: Skyddsklass
+                                            enum:
+                                              - 'Välj...'
+                                              - 'Inget skyddsbehov'
+                                              - 'Begränsat skyddsbehov'
+                                              - 'Måttligt skyddsbehov'
+                                              - 'Högt skyddsbehov'
+                                              - 'Mycket högt skyddsbehov'
+                                            default: 'Välj...'
+                                          domain:
+                                            type: string
+                                            title: Domän
+                                          allowEmptyValues:
+                                            type: boolean
+                                            title: Tillåt tomma värden
+                                            default: false
+                            - properties:
+                                dataType:
+                                  enum:
+                                    - 'Tabell'
+                                table:
+                                  type: object
+                                  title: Tabell
+                                  properties:
+                                    tableEntity:
+                                      type: string
+                                      title: Tabell
+                                      description: Välj från befintliga Table-entiteter som refererar vald databas.
+                                    attributes:
+                                      type: array
+                                      title: Attributspecifikation
+                                      items:
+                                        type: object
+                                        properties:
+                                          name:
+                                            type: string
+                                            title: Namn
+                                          alias:
+                                            type: string
+                                            title: Alias (FTL-namn)
+                                          description:
+                                            type: string
+                                            title: Beskrivning
+                                          dataFormat:
+                                            type: string
+                                            title: Dataformat
+                                          length:
+                                            type: string
+                                            title: Längd
+                                          securityClass:
+                                            type: string
+                                            title: Skyddsklass
+                                            enum:
+                                              - 'Välj...'
+                                              - 'Inget skyddsbehov'
+                                              - 'Begränsat skyddsbehov'
+                                              - 'Måttligt skyddsbehov'
+                                              - 'Högt skyddsbehov'
+                                              - 'Mycket högt skyddsbehov'
+                                            default: 'Välj...'
+                                          domain:
+                                            type: string
+                                            title: Domän
+                                          allowEmptyValues:
+                                            type: boolean
+                                            title: Tillåt tomma värden
+                                            default: false
+                    - properties:
+                        sourceType:
+                          enum:
+                            - file
+                        catalogPath:
+                          type: string
+                          title: Sökväg för katalog
+                          description: Sökväg till katalogen som innehåller fil/filer.
+                        fileName:
+                          type: string
+                          title: Filnamn
+                          description: Kan innehålla wildcard (t.ex. * för tilad bild).
+                        fileType:
+                          type: string
+                          title: Filtyp
+                          enum:
+                            - 'Välj...'
+                            - 'Raster'
+                            - 'Filbaserad databas'
+                            - 'Fil'
+                          default: 'Välj...'
+                        spatialReferenceSystem:
+                          type: string
+                          title: Spatialt referenssystem
+                          description: Lagras som EPSG-kod.
+                          enum:
+                            - ''
+                            - 'EPSG:3006'
+                            - 'EPSG:4326'
+                            - 'EPSG:3010'
+                          enumNames:
+                            - 'Välj...'
+                            - 'SWEREF99 TM (EPSG:3006)'
+                            - 'WGS 84 (EPSG:4326)'
+                            - 'SWEREF99 16 30 (EPSG:3010)'
+                          default: ''
+                      dependencies:
+                        fileType:
+                          oneOf:
+                            - properties:
+                                fileType:
+                                  enum:
+                                    - 'Välj...'
+                            - properties:
+                                fileType:
+                                  enum:
+                                    - 'Raster'
+                                raster:
+                                  type: object
+                                  title: Raster
+                                  properties:
+                                    rasterFileFormat:
+                                      type: string
+                                      title: Rasterfilformat
+                                      enum:
+                                        - 'Välj...'
+                                        - 'GeoTIFF'
+                                        - 'ECW'
+                                        - 'JPEG2000'
+                                        - 'IMG (ERDAS)'
+                                        - 'PNG'
+                                        - 'JPG'
+                                        - 'MrSID'
+                                        - 'Annat'
+                                      default: 'Välj...'
+                                    resolution:
+                                      type: string
+                                      title: Upplösning
+                                    bands:
+                                      type: string
+                                      title: Band
+                                      description: Specifikation av band (väntar på förtydligande av datamodell).
+                                    nullValue:
+                                      type: string
+                                      title: Null-värde
+                                      description: Den siffra som motsvarar null.
+                                    temporalResolution:
+                                      type: string
+                                      title: Temporal upplösning
+                            - properties:
+                                fileType:
+                                  enum:
+                                    - 'Filbaserad databas'
+                                fileBasedDatabase:
+                                  type: object
+                                  title: Filbaserad databas
+                                  properties:
+                                    uniqueIdentifier:
+                                      type: string
+                                      title: Unik identifierare för huvuddatamängden
+                                    geometryType:
+                                      type: string
+                                      title: Geometrityp
+                                      enum:
+                                        - 'Välj...'
+                                        - 'Linje'
+                                        - 'Yta'
+                                        - 'Punkt'
+                                        - 'Ingen geometri'
+                                      default: 'Välj...'
+                            - properties:
+                                fileType:
+                                  enum:
+                                    - 'Fil'
+                                file:
+                                  type: object
+                                  title: Fil
+                                  properties:
+                                    format:
+                                      type: string
+                                      title: Format
+                                      enum:
+                                        - 'Välj...'
+                                        - 'SHP'
+                                        - 'GeoJSON'
+                                        - 'KML'
+                                        - 'GML'
+                                        - 'CSV'
+                                        - 'TAB'
+                                        - 'Annat'
+                                      default: 'Välj...'
+                                    geometryType:
+                                      type: string
+                                      title: Geometrityp
+                                      enum:
+                                        - 'Välj...'
+                                        - 'Linje'
+                                        - 'Yta'
+                                        - 'Punkt'
+                                        - 'Ingen geometri'
+                                      default: 'Välj...'
             geoportiaMetadataUiSchema:
+              sourceType:
+                'ui:widget': radio
+                'ui:options':
+                  inline: true
               database:
                 'ui:widget': DatabaseSelectWidget
               databaseOwner:
@@ -706,7 +848,7 @@ spec:
       name: Log values
       action: debug:log
       input:
-        message: 'Metadata collected (db-based)'
+        message: 'Metadata collected'
 
     - id: store-metadata
       name: Store Metadata
@@ -727,7 +869,7 @@ spec:
           ownership: ${{ parameters.ownership.metadata }}
           history: ${{ parameters.history.metadata }}
           security: ${{ parameters.security.metadata }}
-        sourceType: db
+        sourceType: ${{ parameters.dataSource.metadata.sourceType }}
 
   output:
     links:
