@@ -98,20 +98,12 @@ catalog:
 #    - type: file
 #      target: ../../examples/entities.yaml
 
-    # GeoPortia Metadata template — file-based dataset
+    # GeoPortia Metadata template
     - type: file
-      target: ../../plugins/geoportia-metadata/templates/mainDataset-file.yaml
+      target: ../../plugins/geoportia-metadata/templates/mainDataset.yaml
       rules:
         - allow: [Template]
 
-    # GeoPortia Metadata template — database-based dataset
-    - type: file
-      target: ../../plugins/geoportia-metadata/templates/mainDataset-db.yaml
-      rules:
-        - allow: [Template]
-
-    - type: file
-      target: ../../plugins/geoportia-metadata/templates/create-geoserver-layer-spec.yaml
     # GeoPortia Metadata suggestion template
     - type: file
       target: ../../plugins/geoportia-metadata/templates/suggest-metadata-change.yaml
