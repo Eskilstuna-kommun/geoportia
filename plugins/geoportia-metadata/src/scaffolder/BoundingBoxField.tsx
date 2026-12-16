@@ -91,7 +91,7 @@ export const BoundingBoxField = (props: FieldProps<BoundingBoxValue>) => {
       <TextField
         select
         fullWidth
-        label="Typ av bounding box"
+        label={schema.properties?.boundingboxtyp?.title ?? "Typ av bounding box"}
         variant="outlined"
         value={selectedType}
         onChange={handleTypeChange}
@@ -111,7 +111,7 @@ export const BoundingBoxField = (props: FieldProps<BoundingBoxValue>) => {
             <Grid item xs={12} sm={6} key={key}>
               <TextField
                 fullWidth
-                label={label}
+                label={schema.properties?.[key]?.title ?? label}
                 type="number"
                 variant="outlined"
                 value={coordinates[key]}
