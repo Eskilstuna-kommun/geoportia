@@ -2,8 +2,19 @@ import React, { useCallback, useMemo, useRef, useEffect } from 'react';
 import { FieldExtensionComponentProps } from '@backstage/plugin-scaffolder-react';
 import Form from '@rjsf/material-ui';
 import validator from '@rjsf/validator-ajv8';
-import type { RJSFSchema, UiSchema as RJSFUiSchema, ArrayFieldTemplateProps } from '@rjsf/utils';
-import { Typography, Box, Grid, CircularProgress, Paper, Chip } from '@material-ui/core';
+import type {
+  RJSFSchema,
+  UiSchema as RJSFUiSchema,
+  ArrayFieldTemplateProps,
+} from '@rjsf/utils';
+import {
+  Typography,
+  Box,
+  Grid,
+  CircularProgress,
+  Paper,
+  Chip,
+} from '@material-ui/core';
 import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
 import PersonIcon from '@material-ui/icons/Person';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
@@ -17,6 +28,7 @@ import { customWidgets } from './widgets';
 import { createCustomTemplates } from './templates';
 import { TableArrayFieldTemplate } from './TableArrayFieldTemplate';
 import { MetadataInfoPanel } from './MetadataInfoPanel';
+import { BoundingBoxField } from './BoundingBoxField';
 import type { GeoPortiaMetadataFieldValue, GeoPortiaMetadataFieldUiOptions } from './types';
 import { geoportiaMetadataTranslationRef } from '../translation';
 
@@ -316,7 +328,10 @@ export const GeoPortiaMetadataField = (
         idPrefix="geoportia-metadata"
         templates={templates}
         widgets={customWidgets}
-        fields={registry?.fields}
+        fields={{
+          ...registry?.fields,
+          BoundingBoxField,
+        }}
         formContext={rjsfFormContext}
         liveValidate
         showErrorList={false}
