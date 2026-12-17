@@ -532,7 +532,7 @@ spec:
                   title: Bearbetningssteg (fritext)
             geoportiaMetadataUiSchema:
               source:
-                'ui:field': SearchAndFillField
+                'ui:field': SelectAndFillTextField
                 'ui:options':
                   valueFieldName: source
                   textFieldName: sourceText
@@ -541,19 +541,14 @@ spec:
                   rows: 2
                   choices:
                     - id: 'Välj...'
-                      name: 'Välj...'
-                      description: ''
+                      description: 'Välj...'
                     - id: 'Inte känt - När information saknas'
-                      name: 'Inte känt - När information saknas'
                       description: 'Inte känt - När information saknas'
                     - id: 'Inte dokumenterat - När information finns men ej är inskriven'
-                      name: 'Inte dokumenterat - När information finns men ej är inskriven'
                       description: 'Inte dokumenterat - När information finns men ej är inskriven'
                     - id: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
-                      name: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
                       description: 'Inte relevant - När beskrivning av tillkomsthistorik inte är tillämpbart'
                     - id: 'Originaldata'
-                      name: 'Originaldata'
                       description: 'Originaldata'
               qualityText:
                 'ui:widget': 'textarea'

@@ -14,6 +14,7 @@ import { useAsync } from 'react-use';
 import { JsonObject } from '@backstage/types';
 
 import { customWidgets } from './widgets';
+import { SelectAndFillTextField } from './SelectAndFillTextField';
 import { createCustomTemplates } from './templates';
 import { TableArrayFieldTemplate } from './TableArrayFieldTemplate';
 import { MetadataInfoPanel } from './MetadataInfoPanel';
@@ -206,23 +207,6 @@ export const GeoPortiaMetadataField = (
     onChange({ schema: metadataSchema, metadata: newArray });
   }, [metadataSchema, isArraySchema, onChange]);
 
-  //Callback to update fields - used by DropdownTextboxWidget
-  const updateMetadataFields = useCallback(
-    (updates: Record<string, unknown>) => {
-      if (
-        !metadataSchema ||
-        isArraySchema ||
-        Array.isArray(currentMetadataRef.current)
-      ) {
-        return;
-      }
-      const metadata = { ...currentMetadataRef.current, ...updates };
-      currentMetadataRef.current = metadata;
-      onChange({ schema: metadataSchema, metadata });
-    },
-    [metadataSchema, isArraySchema, onChange],
-  );
-
   // Callback to update an existing item in root array
   const updateArrayItem = useCallback((index: number, item: unknown) => {
     if (!metadataSchema || !isArraySchema) return;
@@ -247,7 +231,6 @@ export const GeoPortiaMetadataField = (
       addArrayItem: isArraySchema ? addArrayItem : undefined,
       updateArrayItem: isArraySchema ? updateArrayItem : undefined,
       deleteArrayItem: isArraySchema ? deleteArrayItem : undefined,
-      updateMetadataFields: isArraySchema ? undefined : updateMetadataFields,
       parentFormData: formData?.metadata,
     }),
     [
@@ -255,7 +238,6 @@ export const GeoPortiaMetadataField = (
       addArrayItem,
       updateArrayItem,
       deleteArrayItem,
-      updateMetadataFields,
       formData?.metadata,
     ],
   );
@@ -344,7 +326,10 @@ export const GeoPortiaMetadataField = (
         idPrefix="geoportia-metadata"
         templates={templates}
         widgets={customWidgets}
-        fields={registry?.fields}
+        fields={{
+          ...registry?.fields,
+          SelectAndFillTextField,
+        }}
         formContext={rjsfFormContext}
         liveValidate
         showErrorList={false}
