@@ -14,6 +14,7 @@ import { useAsync } from 'react-use';
 import { JsonObject } from '@backstage/types';
 
 import { customWidgets } from './widgets';
+import { SelectAndFillTextField } from './SelectAndFillTextField';
 import { createCustomTemplates } from './templates';
 import { TableArrayFieldTemplate } from './TableArrayFieldTemplate';
 import { MetadataInfoPanel } from './MetadataInfoPanel';
@@ -225,12 +226,21 @@ export const GeoPortiaMetadataField = (
     onChange({ schema: metadataSchema, metadata: newArray });
   }, [metadataSchema, isArraySchema, onChange]);
 
-  const rjsfFormContext = useMemo(() => ({
-    addArrayItem: isArraySchema ? addArrayItem : undefined,
-    updateArrayItem: isArraySchema ? updateArrayItem : undefined,
-    deleteArrayItem: isArraySchema ? deleteArrayItem : undefined,
-    parentFormData: formData?.metadata,
-  }), [isArraySchema, addArrayItem, updateArrayItem, deleteArrayItem, formData?.metadata]);
+  const rjsfFormContext = useMemo(
+    () => ({
+      addArrayItem: isArraySchema ? addArrayItem : undefined,
+      updateArrayItem: isArraySchema ? updateArrayItem : undefined,
+      deleteArrayItem: isArraySchema ? deleteArrayItem : undefined,
+      parentFormData: formData?.metadata,
+    }),
+    [
+      isArraySchema,
+      addArrayItem,
+      updateArrayItem,
+      deleteArrayItem,
+      formData?.metadata,
+    ],
+  );
 
   if (isLoadingPrefill) {
     return (
@@ -316,7 +326,10 @@ export const GeoPortiaMetadataField = (
         idPrefix="geoportia-metadata"
         templates={templates}
         widgets={customWidgets}
-        fields={registry?.fields}
+        fields={{
+          ...registry?.fields,
+          SelectAndFillTextField,
+        }}
         formContext={rjsfFormContext}
         liveValidate
         showErrorList={false}

@@ -1,12 +1,21 @@
 import type { WidgetProps, EnumOptionsType } from '@rjsf/utils';
-import { TextField, FormControl, Select, MenuItem, Checkbox, ListItemText, Chip, Box } from '@material-ui/core';
+import {
+  TextField,
+  FormControl,
+  Select,
+  MenuItem,
+  Checkbox,
+  ListItemText,
+  Chip,
+  Box,
+} from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { DatasetSelectWithModal } from './DatasetSelectWithModal';
 import { DatabaseSelectWidget } from './DatabaseSelectWidget';
 import { UserSearchWidget } from './UserSearchWidget';
 import { TableSelectWidget } from './TableSelectWidget';
 
-const useMultiSelectStyles = makeStyles((theme) => ({
+const useMultiSelectStyles = makeStyles(theme => ({
   chips: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -22,7 +31,8 @@ const useMultiSelectStyles = makeStyles((theme) => ({
 }));
 
 export const FullWidthTextWidget = (props: WidgetProps) => {
-  const { id, readonly, disabled, value, onChange, onBlur, onFocus, uiSchema } = props;
+  const { id, readonly, disabled, value, onChange, onBlur, onFocus, uiSchema } =
+    props;
   const rows = uiSchema?.['ui:options']?.rows as number | undefined;
   const multiline = rows !== undefined && rows > 1;
 
@@ -31,9 +41,11 @@ export const FullWidthTextWidget = (props: WidgetProps) => {
       id={id}
       disabled={disabled || readonly}
       value={value ?? ''}
-      onChange={(e) => onChange(e.target.value === '' ? undefined : e.target.value)}
-      onBlur={(e) => onBlur && onBlur(id, e.target.value)}
-      onFocus={(e) => onFocus && onFocus(id, e.target.value)}
+      onChange={e =>
+        onChange(e.target.value === '' ? undefined : e.target.value)
+      }
+      onBlur={e => onBlur && onBlur(id, e.target.value)}
+      onFocus={e => onFocus && onFocus(id, e.target.value)}
       fullWidth
       multiline={multiline}
       minRows={rows}
@@ -64,11 +76,17 @@ export const CharacterCountTextareaWidget = (props: WidgetProps) => {
       id={id}
       disabled={disabled || readonly}
       value={textValue}
-      onChange={event => onChange(event.target.value === '' ? undefined : event.target.value)}
+      onChange={event =>
+        onChange(event.target.value === '' ? undefined : event.target.value)
+      }
       onBlur={event => onBlur && onBlur(id, event.target.value)}
       onFocus={event => onFocus && onFocus(id, event.target.value)}
       inputProps={maxLength !== undefined ? { maxLength } : undefined}
-      helperText={maxLength !== undefined ? `${textValue.length} / ${maxLength} tecken` : undefined}
+      helperText={
+        maxLength !== undefined
+          ? `${textValue.length} / ${maxLength} tecken`
+          : undefined
+      }
       fullWidth
       multiline
       minRows={rows ?? 4}
@@ -83,11 +101,16 @@ export const FullWidthSelectWidget = (props: WidgetProps) => {
   const enumOptions = options.enumOptions || [];
 
   return (
-    <FormControl fullWidth variant="outlined" size="small" disabled={disabled || readonly}>
+    <FormControl
+      fullWidth
+      variant="outlined"
+      size="small"
+      disabled={disabled || readonly}
+    >
       <Select
         id={id}
         value={value ?? ''}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={e => onChange(e.target.value)}
         displayEmpty
       >
         {enumOptions.map((opt: EnumOptionsType) => (
@@ -102,13 +125,14 @@ export const FullWidthSelectWidget = (props: WidgetProps) => {
 
 export const MultiSelectWidget = (props: WidgetProps) => {
   const classes = useMultiSelectStyles();
-  const { id, readonly, disabled, value, onChange, options, placeholder } = props;
+  const { id, readonly, disabled, value, onChange, options, placeholder } =
+    props;
   const enumOptions = (options.enumOptions || []) as EnumOptionsType[];
   const selectedValues = Array.isArray(value) ? value : [];
 
   // Create a map for quick lookup of labels
   const labelMap = new Map<string, string>();
-  enumOptions.forEach((opt) => {
+  enumOptions.forEach(opt => {
     labelMap.set(String(opt.value), String(opt.label));
   });
 
@@ -119,21 +143,26 @@ export const MultiSelectWidget = (props: WidgetProps) => {
   };
 
   return (
-    <FormControl fullWidth variant="outlined" size="small" disabled={disabled || readonly}>
+    <FormControl
+      fullWidth
+      variant="outlined"
+      size="small"
+      disabled={disabled || readonly}
+    >
       <Select
         id={id}
         multiple
         value={selectedValues}
-        onChange={(e) => onChange(e.target.value as string[])}
+        onChange={e => onChange(e.target.value as string[])}
         displayEmpty
-        renderValue={(selected) => {
+        renderValue={selected => {
           const selectedArray = selected as string[];
           if (selectedArray.length === 0) {
             return <em>{placeholder || 'Välj...'}</em>;
           }
           return (
             <Box className={classes.chips}>
-              {selectedArray.map((val) => (
+              {selectedArray.map(val => (
                 <Chip
                   key={val}
                   label={getShortLabel(labelMap.get(val) || val)}
@@ -162,7 +191,11 @@ export const MultiSelectWidget = (props: WidgetProps) => {
         }}
       >
         {enumOptions.map((opt: EnumOptionsType) => (
-          <MenuItem key={String(opt.value)} value={opt.value} className={classes.menuItem}>
+          <MenuItem
+            key={String(opt.value)}
+            value={opt.value}
+            className={classes.menuItem}
+          >
             <Checkbox checked={selectedValues.includes(opt.value as string)} />
             <ListItemText primary={opt.label} />
           </MenuItem>
@@ -182,4 +215,5 @@ export const customWidgets = {
   DatabaseSelectWidget: DatabaseSelectWidget,
   UserSearchWidget: UserSearchWidget,
   TableSelectWidget: TableSelectWidget,
+  DropdownTextBoxWidget: DropdownTextBoxWidget,
 };
